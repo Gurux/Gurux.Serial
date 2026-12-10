@@ -1,13 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net11.0-android;net10.0-android</TargetFrameworks>
-    <!-- Match the transport's Android opt-in so ordinary Windows builds use its Windows implementation. -->
-    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">net11.0-windows10.0.19041.0;net10.0-windows10.0.19041.0</TargetFrameworks>
-    <TargetFrameworks Condition="'$(BuildMobile)' == 'true' And $([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-android;net10.0-android</TargetFrameworks>
+    <TargetFrameworks>net11.0-android;net10.0-android;net11.0-windows10.0.19041.0;net10.0-windows10.0.19041.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(EnableIosTarget)' == 'true'">$(TargetFrameworks);net11.0-ios;net10.0-ios</TargetFrameworks>
-    <!-- Keep framework-specific MAUI versions behind one package reference for design-time restore. -->
-    <MauiVersion Condition="$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')) == '10.0'">10.0.130</MauiVersion>
-    <MauiVersion Condition="$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')) == '11.0'">11.0.10</MauiVersion>
     <UseMaui>true</UseMaui>
     <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
@@ -23,11 +17,18 @@
     <SupportedOSPlatformVersion Condition="$(TargetFramework.StartsWith('net11.0-android'))">24.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
   </PropertyGroup>
+  <!-- MAUI versions are managed per target framework. Exclude them from NuGet
+       Update All, which otherwise attempts to apply the .NET 11 version to .NET 10.
+       Update these explicit versions here when upgrading each target framework. -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')) == '10.0'">
+      <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" IsImplicitlyDefined="true" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')) == '11.0'">
+      <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" IsImplicitlyDefined="true" />
+  </ItemGroup>
   <ItemGroup>
-    <!-- Keep each target on its matching MAUI major release. -->
-    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <None Include="README.md" Pack="true" PackagePath="/" />
-    <PackageReference Include="Gurux.Serial" Version="9.0.2611.1801" />
+    <PackageReference Include="Gurux.Serial" Version="9.0.2611.2501" />
 
   </ItemGroup>
 
@@ -45,6 +46,6 @@
     <EmbeddedResource Remove="Tests/**;tests/**" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Gurux.Common" Version="9.0.2611.1802" />
+    <PackageReference Include="Gurux.Common" Version="9.0.2612.1001" />
   </ItemGroup>
 </Project>

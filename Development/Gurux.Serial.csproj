@@ -25,7 +25,7 @@
         <GuruxCommonVersion Condition="'$(GuruxCommonVersion)' == ''">9.0.*</GuruxCommonVersion>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="System.IO.Ports" Version="11.0.0" />
+        <PackageReference Include="System.IO.Ports" Version="11.0.1" />
     </ItemGroup>
     <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'android' And $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'ios'">
         <PackageReference Include="Tmds.DBus" Version="0.95.2" />
@@ -39,7 +39,7 @@
         <EmbeddedResource Include="Bluetooth/devices.csv" LogicalName="Gurux.Serial.BluetoothDevices.csv" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Gurux.Common" Version="9.0.2611.1802" />
+        <PackageReference Include="Gurux.Common" Version="9.0.2612.1001" />
     </ItemGroup>
     <ItemGroup>
         <!-- Legacy Windows Forms editors do not belong to the UI-independent transport library. -->
